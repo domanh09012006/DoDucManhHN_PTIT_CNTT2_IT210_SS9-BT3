@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>RikkeiMall - Home</title>
+        <style>
+            /* CSS tối giản */
+            :root { --bg: #ffffff; --text: #333; --border: #ddd; }
+            body.dark { --bg: #121212; --text: #e0e0e0; --border: #333; }
+
+            body { background: var(--bg); color: var(--text); font-family: sans-serif; transition: 0.3s; margin: 0; padding: 40px; }
+            .container { max-width: 600px; margin: auto; border: 1px solid var(--border); padding: 20px; border-radius: 8px; }
+            .section { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+            button { cursor: pointer; padding: 8px 15px; border: 1px solid var(--border); background: transparent; color: inherit; border-radius: 4px; }
+            button:hover { background: var(--text); color: var(--bg); }
+            select { padding: 5px; border-radius: 4px; }
+        </style>
+    </head>
+    <body th:class="${theme}">
+
+        <div class="container">
+            <div class="section">
+                <h2 th:text="${msg}">Chào khách lạ!</h2>
+            </div>
+
+            <div class="section">
+                <form th:action="@{/change-theme}" method="post">
+                    Giao diện:
+                    <select name="theme" onchange="this.form.submit()">
+                        <option value="light" th:selected="${theme == 'light'}">Sáng</option>
+                        <option value="dark" th:selected="${theme == 'dark'}">Tối</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="section">
+                <h3>Sản phẩm: MacBook M3</h3>
+                <p>Giá: 30.000.000đ</p>
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="productId" value="MacBook M3">
+                    <button type="submit">Thêm vào giỏ</button>
+                </form>
+            </div>
+
+            <a th:href="@{/cart/checkout}" style="color: inherit;">Xem giỏ hàng →</a>
+        </div>
+
+    </body>
+</html>
